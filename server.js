@@ -6,8 +6,26 @@ const multer = require('multer');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// ---------- автосоздание папки uploads + .gitkeep ----------
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+const GITKEEP_FILE = path.join(UPLOADS_DIR, '.gitkeep');
+
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    console.log('📁 Папка uploads создана автоматически');
+  } else {
+    console.log('📁 Папка uploads уже существует');
+  }
+
+  if (!fs.existsSync(GITKEEP_FILE)) {
+    fs.writeFileSync(GITKEEP_FILE, '');
+    console.log('📌 Файл .gitkeep создан (чтобы папка сохранялась в Git)');
+  }
+} catch (err) {
+  console.error('❌ Ошибка при создании uploads/.gitkeep:', err.message);
+  process.exit(1);
+}
 
 // ---------- загрузка файлов ----------
 const storage = multer.diskStorage({
@@ -38,7 +56,6 @@ app.get('/api/tracks', (req, res) => {
 
   const tracks = files.map(f => {
     const stats = fs.statSync(path.join(UPLOADS_DIR, f));
-    // имя вида: 1699999999-Название.mp3 → берём часть после тире
     let title = f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '');
     const parts = title.split(' - ');
     const artist = parts.length > 1 ? parts[0].trim() : 'Неизвестный исполнитель';
@@ -61,6 +78,7 @@ app.post('/api/upload', upload.array('files'), (req, res) => {
   res.json({ ok: true, count: req.files.length });
 });
 
+// ---------- удаление трека ----------
 app.delete('/api/tracks/:id', (req, res) => {
   const file = path.join(UPLOADS_DIR, decodeURIComponent(req.params.id));
   if (!file.startsWith(UPLOADS_DIR)) return res.status(400).json({ error: 'bad path' });
