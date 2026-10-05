@@ -10,9 +10,11 @@
     --bg: #0e0e10;
     --bg2: #17171a;
     --panel: #1c1c20;
+    --panel2: #26262b;
     --accent: #ffcc00;
     --text: #fff;
     --muted: #9a9aa0;
+    --danger: #ff5c5c;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -20,85 +22,137 @@
     color: var(--text);
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
   }
-  header {
-    padding: 16px 24px;
+
+  /* ---------- сайдбар ---------- */
+  aside {
+    width: 220px;
     background: var(--bg2);
-    border-bottom: 1px solid #26262b;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    position: sticky; top: 0; z-index: 10;
+    border-right: 1px solid #26262b;
+    padding: 20px 12px;
+    position: sticky; top: 0; height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
   }
-  header h1 { font-size: 20px; }
-  header h1 span { color: var(--accent); }
+  aside h1 {
+    font-size: 20px; padding: 0 10px 18px;
+  }
+  aside h1 span { color: var(--accent); }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 14px;
+    transition: background .15s, color .15s;
+  }
+  .nav-item:hover { background: var(--panel); color: #fff; }
+  .nav-item.active { background: var(--panel2); color: #fff; }
+  .nav-item .ic { font-size: 18px; width: 22px; text-align: center; }
+  .nav-item .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  .section-title {
+    font-size: 11px; text-transform: uppercase;
+    color: var(--muted);
+    padding: 20px 12px 8px;
+    letter-spacing: .5px;
+  }
+
+  .playlist-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 8px;
+    cursor: pointer; font-size: 14px; color: var(--muted);
+    transition: background .15s, color .15s;
+  }
+  .playlist-item:hover { background: var(--panel); color: #fff; }
+  .playlist-item.active { background: var(--panel2); color: #fff; }
+  .playlist-item .del {
+    margin-left: auto; font-size: 12px;
+    opacity: 0; transition: opacity .15s;
+  }
+  .playlist-item:hover .del { opacity: 1; }
+
+  .add-playlist {
+    padding: 8px 12px; font-size: 13px;
+    color: var(--accent); cursor: pointer;
+    border-radius: 8px;
+  }
+  .add-playlist:hover { background: var(--panel); }
+
+  /* ---------- основная часть ---------- */
+  main {
+    flex: 1; min-width: 0;
+    padding: 20px 30px 140px;
+    max-width: 1200px;
+  }
+
+  .topbar {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+    position: sticky; top: 0;
+    background: var(--bg);
+    padding: 10px 0;
+    z-index: 5;
+  }
+  .page-title { font-size: 24px; }
   #search {
     margin-left: auto;
-    background: #26262b;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 20px;
-    color: #fff;
-    width: 260px;
-    outline: none;
+    background: var(--panel2);
+    border: none; padding: 10px 16px;
+    border-radius: 20px; color: #fff;
+    width: 260px; outline: none;
   }
   #search:focus { background: #303036; }
 
-  main {
-    flex: 1;
-    padding: 20px 24px 140px;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
   .track {
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     padding: 10px 14px;
-    border-radius: 8px;
-    cursor: pointer;
+    border-radius: 8px; cursor: pointer;
     transition: background .15s;
     gap: 14px;
   }
   .track:hover { background: var(--panel); }
-  .track.active { background: #26262b; }
+  .track.active { background: var(--panel2); }
   .track.active .track-title { color: var(--accent); }
+
   .cover {
-    width: 44px; height: 44px;
-    border-radius: 6px;
+    width: 44px; height: 44px; border-radius: 6px;
     background: linear-gradient(135deg, #333, #555);
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
+    font-size: 20px; flex-shrink: 0;
   }
   .track-info { flex: 1; min-width: 0; }
   .track-title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .track-artist { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .track-del {
-    background: none; border: none; color: #555; cursor: pointer;
-    font-size: 18px; padding: 6px; opacity: 0;
-    transition: opacity .15s, color .15s;
+
+  .track-actions { display: flex; gap: 4px; opacity: 0; transition: opacity .15s; }
+  .track:hover .track-actions { opacity: 1; }
+  .track.active .track-actions { opacity: 1; }
+
+  .act-btn {
+    background: none; border: none; color: #666;
+    cursor: pointer; font-size: 16px;
+    padding: 6px; border-radius: 6px;
+    transition: color .15s, background .15s;
   }
-  .track:hover .track-del { opacity: 1; }
-  .track-del:hover { color: #ff5c5c; }
+  .act-btn:hover { background: #2a2a30; color: #fff; }
+  .act-btn.liked { color: var(--accent); }
+  .act-btn.del:hover { color: var(--danger); }
 
   .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
-  .empty code { background: #26262b; padding: 2px 8px; border-radius: 6px; color: var(--accent); }
+  .empty code { background: var(--panel2); padding: 2px 8px; border-radius: 6px; color: var(--accent); }
 
-  /* ---------- Плеер ---------- */
+  /* ---------- плеер ---------- */
   .player {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
+    position: fixed; bottom: 0; left: 220px; right: 0;
     background: var(--bg2);
     border-top: 1px solid #26262b;
     padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    display: flex; align-items: center; gap: 20px;
     transform: translateY(100%);
     transition: transform .3s;
+    z-index: 100;
   }
   .player.visible { transform: translateY(0); }
 
@@ -106,16 +160,17 @@
   .player-info .t { font-size: 14px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
   .player-info .a { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
 
-  .controls { display: flex; align-items: center; gap: 14px; }
+  .controls { display: flex; align-items: center; gap: 10px; }
   .btn {
     background: none; border: none; color: #fff; cursor: pointer;
-    font-size: 22px; padding: 6px;
-    transition: color .15s;
+    font-size: 20px; padding: 6px; border-radius: 6px;
+    transition: color .15s, background .15s;
   }
   .btn:hover { color: var(--accent); }
+  .btn.on { color: var(--accent); }
   .btn-play {
     background: var(--accent); color: #000;
-    width: 42px; height: 42px; border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px;
   }
@@ -140,23 +195,92 @@
   .volume { display: flex; align-items: center; gap: 8px; }
   .volume input { width: 80px; }
 
-  @media (max-width: 700px) {
-    .player { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  /* ---------- модалка ---------- */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.6);
+    display: none; align-items: center; justify-content: center;
+    z-index: 200;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--panel); padding: 24px;
+    border-radius: 12px; min-width: 300px;
+    border: 1px solid #2a2a30;
+  }
+  .modal h3 { margin-bottom: 16px; font-size: 18px; }
+  .modal input {
+    width: 100%; padding: 10px 14px;
+    background: var(--bg); border: 1px solid #2a2a30;
+    border-radius: 8px; color: #fff; outline: none;
+    margin-bottom: 14px;
+  }
+  .modal input:focus { border-color: var(--accent); }
+  .modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .modal-btns button {
+    padding: 8px 18px; border-radius: 8px;
+    border: none; cursor: pointer; font-size: 14px;
+  }
+  .btn-cancel { background: var(--panel2); color: #fff; }
+  .btn-ok { background: var(--accent); color: #000; font-weight: 600; }
+
+  .ctx-menu {
+    position: fixed;
+    background: var(--panel);
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    padding: 6px;
+    z-index: 300;
+    min-width: 180px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  .ctx-item {
+    padding: 8px 12px; font-size: 14px;
+    border-radius: 6px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .ctx-item:hover { background: var(--panel2); }
+
+  /* ---------- мобилка ---------- */
+  @media (max-width: 800px) {
+    aside { display: none; }
+    aside.mobile-open {
+      display: block; position: fixed; z-index: 150;
+      left: 0; top: 0; width: 240px;
+    }
+    .player { left: 0; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
     .player-info { min-width: 100px; flex: 1; }
     .progress-wrap { order: 3; width: 100%; }
     .volume { display: none; }
+    main { padding: 16px; }
     #search { width: 140px; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<aside id="sidebar">
   <h1>Я.<span>Music</span></h1>
-  <input id="search" type="text" placeholder="Поиск треков..." />
-</header>
+
+  <div class="nav-item active" data-view="all">
+    <span class="ic">🎵</span> Все треки
+    <span class="count" id="cAll"></span>
+  </div>
+  <div class="nav-item" data-view="liked">
+    <span class="ic">❤️</span> Избранное
+    <span class="count" id="cLiked"></span>
+  </div>
+
+  <div class="section-title">Плейлисты</div>
+  <div id="playlistList"></div>
+  <div class="add-playlist" id="addPlaylist">+ Создать плейлист</div>
+</aside>
 
 <main>
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Все треки</div>
+    <input id="search" type="text" placeholder="Поиск..." />
+  </div>
   <div id="list"></div>
 </main>
 
@@ -167,9 +291,11 @@
   </div>
 
   <div class="controls">
+    <button class="btn" id="shuffleBtn" title="Перемешать">🔀</button>
     <button class="btn" id="prev" title="Назад">⏮</button>
     <button class="btn btn-play" id="playBtn">▶</button>
     <button class="btn" id="next" title="Вперёд">⏭</button>
+    <button class="btn" id="repeatBtn" title="Повтор">🔁</button>
   </div>
 
   <div class="progress-wrap">
@@ -186,6 +312,18 @@
   <audio id="audio"></audio>
 </div>
 
+<!-- модалка -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">Новый плейлист</h3>
+    <input id="modalInput" type="text" placeholder="Название..." />
+    <div class="modal-btns">
+      <button class="btn-cancel" id="modalCancel">Отмена</button>
+      <button class="btn-ok" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const audio = document.getElementById('audio');
 const listEl = document.getElementById('list');
@@ -198,109 +336,233 @@ const vol = document.getElementById('vol');
 const cur = document.getElementById('cur');
 const dur = document.getElementById('dur');
 const search = document.getElementById('search');
+const pageTitle = document.getElementById('pageTitle');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const repeatBtn = document.getElementById('repeatBtn');
+const playlistList = document.getElementById('playlistList');
 
 let tracks = [];
-let currentIndex = -1;
-let filtered = [];
+let likes = [];
+let playlists = [];
+let currentView = { type: 'all' };   // all | liked | playlist
+let queue = [];                     // массив треков в текущей очереди
+let currentIndex = -1;              // индекс в queue
+let shuffle = false;
+let repeat = 0;                     // 0 = off, 1 = all, 2 = one
 
-function fmt(s) {
+// ---------- utils ----------
+const fmt = s => {
   if (!s || isNaN(s)) return '0:00';
   const m = Math.floor(s / 60);
   const sec = Math.floor(s % 60).toString().padStart(2, '0');
   return m + ':' + sec;
-}
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = (url, opts) => fetch(url, opts).then(r => r.json());
 
-async function loadTracks() {
-  const res = await fetch('/api/tracks');
-  tracks = await res.json();
+// ---------- загрузка ----------
+async function loadAll() {
+  [tracks, likes, playlists] = await Promise.all([
+    api('/api/tracks'),
+    api('/api/likes'),
+    api('/api/playlists')
+  ]);
+  document.getElementById('cAll').textContent = tracks.length;
+  document.getElementById('cLiked').textContent = likes.length;
+  renderPlaylists();
   render();
 }
 
-function render() {
-  const q = search.value.trim().toLowerCase();
-  filtered = q
-    ? tracks.filter(t =>
-        t.title.toLowerCase().includes(q) ||
-        t.artist.toLowerCase().includes(q))
-    : tracks;
-
-  if (!filtered.length) {
-    listEl.innerHTML = tracks.length === 0
-      ? `<div class="empty">Пока пусто 🎧<br><br>Кинь mp3 в папку <code>uploads/</code> и обнови страницу</div>`
-      : `<div class="empty">Ничего не найдено</div>`;
-    return;
-  }
-
-  listEl.innerHTML = filtered.map((t, i) => `
-    <div class="track" data-id="${t.id}" data-i="${i}">
-      <div class="cover">🎵</div>
-      <div class="track-info">
-        <div class="track-title">${escapeHtml(t.title)}</div>
-        <div class="track-artist">${escapeHtml(t.artist)}</div>
-      </div>
-      <button class="track-del" title="Удалить">🗑</button>
+// ---------- плейлисты в сайдбаре ----------
+function renderPlaylists() {
+  playlistList.innerHTML = playlists.map(p => `
+    <div class="playlist-item" data-id="${p.id}">
+      <span>📁</span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span>
+      <span class="del" data-del="${p.id}">✕</span>
     </div>
   `).join('');
 
+  playlistList.querySelectorAll('.playlist-item').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.dataset.del) return;
+      currentView = { type: 'playlist', id: el.dataset.id };
+      updateNav();
+      render();
+    });
+  });
+
+  playlistList.querySelectorAll('.del').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (!confirm('Удалить плейлист?')) return;
+      await fetch('/api/playlists/' + el.dataset.del, { method: 'DELETE' });
+      loadAll();
+    });
+  });
+}
+
+// ---------- навигация ----------
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => {
+    currentView = { type: el.dataset.view };
+    updateNav();
+    render();
+  });
+});
+
+function updateNav() {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === currentView.type);
+  });
+  document.querySelectorAll('.playlist-item').forEach(el => {
+    el.classList.toggle('active',
+      currentView.type === 'playlist' && el.dataset.id === currentView.id);
+  });
+}
+
+// ---------- главный рендер ----------
+function getVisibleTracks() {
+  const q = search.value.trim().toLowerCase();
+  let src;
+  if (currentView.type === 'all') src = tracks;
+  else if (currentView.type === 'liked') src = tracks.filter(t => likes.includes(t.id));
+  else if (currentView.type === 'playlist') {
+    const pl = playlists.find(p => p.id === currentView.id);
+    src = pl ? tracks.filter(t => pl.tracks.includes(t.id)) : [];
+  } else src = [];
+
+  if (q) src = src.filter(t =>
+    t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q));
+  return src;
+}
+
+function render() {
+  // заголовок
+  if (currentView.type === 'all') pageTitle.textContent = 'Все треки';
+  else if (currentView.type === 'liked') pageTitle.textContent = 'Избранное';
+  else {
+    const pl = playlists.find(p => p.id === currentView.id);
+    pageTitle.textContent = pl ? pl.name : 'Плейлист';
+  }
+
+  const visible = getVisibleTracks();
+  queue = visible;
+
+  if (!visible.length) {
+    listEl.innerHTML = tracks.length === 0
+      ? `<div class="empty">Пока пусто 🎧<br><br>Кинь mp3 в папку <code>uploads/</code></div>`
+      : `<div class="empty">Здесь пусто 🎵</div>`;
+    return;
+  }
+
+  listEl.innerHTML = visible.map((t, i) => {
+    const liked = likes.includes(t.id);
+    const isActive = currentIndex >= 0 && queue[currentIndex] && queue[currentIndex].id === t.id;
+    return `
+      <div class="track ${isActive ? 'active' : ''}" data-i="${i}" data-id="${t.id}">
+        <div class="cover">🎵</div>
+        <div class="track-info">
+          <div class="track-title">${esc(t.title)}</div>
+          <div class="track-artist">${esc(t.artist)}</div>
+        </div>
+        <div class="track-actions">
+          <button class="act-btn ${liked ? 'liked' : ''}" data-like="${t.id}" title="В избранное">${liked ? '❤️' : '🤍'}</button>
+          <button class="act-btn" data-add="${t.id}" title="В плейлист">➕</button>
+          <button class="act-btn del" data-del="${t.id}" title="Удалить">🗑</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  // клики
   listEl.querySelectorAll('.track').forEach(el => {
     el.addEventListener('click', (e) => {
-      if (e.target.classList.contains('track-del')) return;
+      if (e.target.closest('button')) return;
       playIndex(+el.dataset.i);
     });
   });
-  listEl.querySelectorAll('.track-del').forEach(btn => {
-    btn.addEventListener('click', async (e) => {
+  listEl.querySelectorAll('[data-like]').forEach(el => {
+    el.addEventListener('click', async (e) => {
       e.stopPropagation();
-      const id = btn.closest('.track').dataset.id;
-      if (!confirm('Удалить трек?')) return;
-      await fetch('/api/tracks/' + encodeURIComponent(id), { method: 'DELETE' });
-      loadTracks();
+      const id = el.dataset.like;
+      if (likes.includes(id)) {
+        await fetch('/api/likes/' + encodeURIComponent(id), { method: 'DELETE' });
+        likes = likes.filter(x => x !== id);
+      } else {
+        await fetch('/api/likes/' + encodeURIComponent(id), { method: 'POST' });
+        likes.push(id);
+      }
+      document.getElementById('cLiked').textContent = likes.length;
+      render();
     });
   });
-
-  // подсветка активного
-  highlight();
-}
-
-function highlight() {
-  listEl.querySelectorAll('.track').forEach(el => {
-    const t = filtered[+el.dataset.i];
-    el.classList.toggle('active', currentIndex >= 0 && tracks[currentIndex].id === t.id);
+  listEl.querySelectorAll('[data-del]').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (!confirm('Удалить трек?')) return;
+      await fetch('/api/tracks/' + encodeURIComponent(el.dataset.del), { method: 'DELETE' });
+      loadAll();
+    });
+  });
+  listEl.querySelectorAll('[data-add]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAddToPlaylist(el.dataset.add, e);
+    });
   });
 }
 
+// ---------- воспроизведение ----------
 function playIndex(i) {
-  if (i < 0 || i >= filtered.length) return;
-  const track = filtered[i];
-  currentIndex = tracks.findIndex(t => t.id === track.id);
-  audio.src = track.url;
+  if (i < 0 || i >= queue.length) return;
+  currentIndex = i;
+  const t = queue[i];
+  audio.src = t.url;
   audio.play();
-  pTitle.textContent = track.title;
-  pArtist.textContent = track.artist;
+  pTitle.textContent = t.title;
+  pArtist.textContent = t.artist;
   playerEl.classList.add('visible');
-  highlight();
+  render();
 }
 
-function next() {
-  if (!filtered.length) return;
-  const curId = currentIndex >= 0 ? tracks[currentIndex].id : null;
-  const i = filtered.findIndex(t => t.id === curId);
-  playIndex((i + 1) % filtered.length);
+function playNext(auto = false) {
+  if (!queue.length) return;
+  if (repeat === 2 && auto) { audio.currentTime = 0; audio.play(); return; }
+  if (shuffle) {
+    let ni;
+    do { ni = Math.floor(Math.random() * queue.length); }
+    while (queue.length > 1 && ni === currentIndex);
+    playIndex(ni);
+    return;
+  }
+  if (currentIndex + 1 < queue.length) playIndex(currentIndex + 1);
+  else if (repeat === 1) playIndex(0);
+  else if (!auto) playIndex(0);
 }
-function prev() {
-  if (!filtered.length) return;
-  const curId = currentIndex >= 0 ? tracks[currentIndex].id : null;
-  const i = filtered.findIndex(t => t.id === curId);
-  playIndex((i - 1 + filtered.length) % filtered.length);
+
+function playPrev() {
+  if (!queue.length) return;
+  if (currentIndex > 0) playIndex(currentIndex - 1);
+  else playIndex(queue.length - 1);
 }
 
 playBtn.onclick = () => audio.paused ? audio.play() : audio.pause();
-document.getElementById('next').onclick = next;
-document.getElementById('prev').onclick = prev;
+document.getElementById('next').onclick = () => playNext(false);
+document.getElementById('prev').onclick = playPrev;
+audio.onended = () => playNext(true);
+
+shuffleBtn.onclick = () => {
+  shuffle = !shuffle;
+  shuffleBtn.classList.toggle('on', shuffle);
+};
+repeatBtn.onclick = () => {
+  repeat = (repeat + 1) % 3;
+  repeatBtn.textContent = repeat === 2 ? '🔂' : '🔁';
+  repeatBtn.classList.toggle('on', repeat !== 0);
+};
 
 audio.onplay = () => playBtn.textContent = '⏸';
 audio.onpause = () => playBtn.textContent = '▶';
-audio.onended = next;
 audio.ontimeupdate = () => {
   if (audio.duration) {
     seek.value = (audio.currentTime / audio.duration) * 100;
@@ -308,25 +570,88 @@ audio.ontimeupdate = () => {
     dur.textContent = fmt(audio.duration);
   }
 };
-seek.oninput = () => {
-  if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
-};
+seek.oninput = () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; };
 vol.oninput = () => audio.volume = vol.value;
-search.oninput = () => { render(); };
+search.oninput = () => render();
 
+// ---------- хоткеи ----------
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
-  if (e.code === 'ArrowRight') next();
-  if (e.code === 'ArrowLeft') prev();
+  if (e.code === 'ArrowRight') playNext(false);
+  if (e.code === 'ArrowLeft') playPrev();
 });
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ---------- модалка ----------
+const modalBg = document.getElementById('modalBg');
+const modalInput = document.getElementById('modalInput');
+const modalTitle = document.getElementById('modalTitle');
+let modalCb = null;
+
+function openModal(title, placeholder, cb) {
+  modalTitle.textContent = title;
+  modalInput.placeholder = placeholder;
+  modalInput.value = '';
+  modalBg.classList.add('open');
+  modalInput.focus();
+  modalCb = cb;
+}
+function closeModal() { modalBg.classList.remove('open'); modalCb = null; }
+
+document.getElementById('modalCancel').onclick = closeModal;
+document.getElementById('modalOk').onclick = () => {
+  const v = modalInput.value.trim();
+  if (!v) return;
+  modalCb && modalCb(v);
+  closeModal();
+};
+modalInput.onkeydown = e => { if (e.key === 'Enter') document.getElementById('modalOk').click(); };
+
+document.getElementById('addPlaylist').onclick = () => {
+  openModal('Новый плейлист', 'Название...', async (name) => {
+    await fetch('/api/playlists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name })
+    });
+    loadAll();
+  });
+};
+
+// ---------- добавить в плейлист ----------
+function openAddToPlaylist(trackId, e) {
+  if (!playlists.length) {
+    alert('Сначала создай плейлист');
+    return;
+  }
+  // простое меню
+  const menu = document.createElement('div');
+  menu.className = 'ctx-menu';
+  menu.style.left = e.pageX + 'px';
+  menu.style.top = e.pageY + 'px';
+  menu.innerHTML = playlists.map(p =>
+    `<div class="ctx-item" data-id="${p.id}">📁 ${esc(p.name)}</div>`).join('');
+  document.body.appendChild(menu);
+
+  const close = () => menu.remove();
+  setTimeout(() => document.addEventListener('click', close, { once: true }), 0);
+
+  menu.querySelectorAll('.ctx-item').forEach(el => {
+    el.onclick = async () => {
+      await fetch('/api/playlists/' + el.dataset.id + '/tracks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trackId })
+      });
+      close();
+      loadAll();
+    };
+  });
 }
 
-loadTracks();
-setInterval(loadTracks, 10000); // авто-обновление списка
+// ---------- старт ----------
+loadAll();
+setInterval(loadAll, 15000);
 </script>
 </body>
 </html>
