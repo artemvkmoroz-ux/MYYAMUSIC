@@ -1,6 +1,6 @@
 {
   "name": "ya-music-clone",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Мой личный музыкальный сервис",
   "main": "server.js",
   "scripts": {
